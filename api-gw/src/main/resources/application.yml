@@ -1,0 +1,21 @@
+server:
+  port: 9090
+spring:
+  application:
+    name: api-gw
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/my-realm
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: user-ms
+              uri: http://localhost:8081
+              predicates:
+                - Path=/users/**
+              filters:
+                - StripPrefix=1
